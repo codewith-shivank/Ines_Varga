@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/',
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/Ines_Varga/' : '/',
     plugins: [react(), tailwindcss(), glsl()],
     resolve: {
       dedupe: ['react', 'react-dom'],
